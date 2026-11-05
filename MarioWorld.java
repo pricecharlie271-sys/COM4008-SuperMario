@@ -2,6 +2,10 @@ import greenfoot.*;
 
 public class MarioWorld extends World
 {
+    // Background Music
+    private GreenfootSound backgroundMusic =
+        new GreenfootSound("background.mp3");
+
     public static final int GROUND_Y = 420;
 
     public MarioWorld()
@@ -17,7 +21,6 @@ public class MarioWorld extends World
         GreenfootImage background = getBackground();
 
         // Sky Background Color
-
         background.setColor(new Color(146, 144, 255));
         background.fill();
 
@@ -28,7 +31,6 @@ public class MarioWorld extends World
         ground.scale(32, 32);
 
         // Ground Texture
-        
         for (int x = 0; x < 800; x += 32)
         {
             for (int y = GROUND_Y; y < 500; y += 32)
@@ -36,5 +38,20 @@ public class MarioWorld extends World
                 background.drawImage(ground, x, y);
             }
         }
+    }
+
+    // Start background music when game runs
+    @Override
+    public void started()
+    {
+        backgroundMusic.setVolume(50);
+        backgroundMusic.playLoop();
+    }
+
+    // Stop background music when paused
+    @Override
+    public void stopped()
+    {
+        backgroundMusic.pause();
     }
 }
