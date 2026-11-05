@@ -8,16 +8,30 @@ public class Mario extends Actor
     private int jumpStrength = -14;
 
     private boolean onGround = false;
+    private boolean facingRight = true;
+
+    private GreenfootImage idle;
+    private GreenfootImage walk1;
+    private GreenfootImage walk2;
+    private GreenfootImage jump;
+
+    private int animationTimer = 0;
 
     public Mario()
     {
-        GreenfootImage image =
-            new GreenfootImage(30, 40);
+        idle = loadSprite("mario_idle.png");
+        walk1 = loadSprite("mario_walk1.png");
+        walk2 = loadSprite("mario_walk2.png");
+        jump = loadSprite("mario_jump.png");
 
-        image.setColor(Color.RED);
-        image.fill();
+        setImage(idle);
+    }
 
-        setImage(image);
+    private GreenfootImage loadSprite(String filename)
+    {
+        GreenfootImage sprite = new GreenfootImage(filename);
+        sprite.scale(40, 40);
+        return sprite;
     }
 
     public void act()
@@ -25,6 +39,7 @@ public class Mario extends Actor
         moveMario();
         jump();
         applyGravity();
+        animateMario();
     }
 
     private void moveMario()
@@ -34,22 +49,22 @@ public class Mario extends Actor
         if (Greenfoot.isKeyDown("right"))
         {
             newX += speed;
+            facingRight = true;
         }
 
         if (Greenfoot.isKeyDown("left"))
         {
             newX -= speed;
+            facingRight = false;
         }
 
-        // Keep Mario inside the screen
         newX = Math.max(15, Math.min(785, newX));
-
         setLocation(newX, getY());
     }
 
     private void jump()
     {
-        if (Greenfoot.isKeyDown("space") && onGround)
+        if (Greenfoot.isKeyDown("up") && onGround)
         {
             verticalSpeed = jumpStrength;
             onGround = false;
@@ -61,8 +76,6 @@ public class Mario extends Actor
         verticalSpeed += gravity;
 
         int newY = getY() + verticalSpeed;
-
-        // Mario's centre when standing on the floor
         int floorPosition = MarioWorld.GROUND_Y - 20;
 
         if (newY >= floorPosition)
@@ -78,4 +91,51 @@ public class Mario extends Actor
 
         setLocation(getX(), Math.max(20, newY));
     }
-}
+
+private void animateMario()
+{
+    GreenfootImage sprite;
+
+    boolean moving =
+        Greenfoot.isKeyDown("left") ||
+        Greenfoot.isKeyDown("right");
+
+    // Jumping and falling
+
+    if (!onGround)
+    {
+        sprite = jump;
+    }
+    // Walking
+
+    else if (moving)
+    {
+        animationTimer++;
+
+        if ((animationTimer / 8) % 2 == 0)
+        {
+            sprite = walk1;
+        }
+        else
+        {
+            sprite = walk2;
+        }
+    }
+    // Idle
+
+    else
+    {
+        animationTimer = 0;
+        sprite = idle;
+    }
+
+    GreenfootImage display = new GreenfootImage(sprite);
+
+    if (!facingRight)
+    {
+        display.mirrorHorizontally();
+    }
+
+    setImage(display);
+
+}}

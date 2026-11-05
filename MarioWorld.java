@@ -1,4 +1,3 @@
-
 import greenfoot.*;
 
 public class MarioWorld extends World
@@ -17,8 +16,9 @@ public class MarioWorld extends World
     {
         GreenfootImage background = getBackground();
 
-        // Blue sky
-        background.setColor(new Color(135, 206, 235));
+        // Sky Background Color
+
+        background.setColor(new Color(146, 144, 255));
         background.fill();
 
         // Load the Mario ground texture
@@ -27,7 +27,8 @@ public class MarioWorld extends World
 
         ground.scale(32, 32);
 
-        // Repeat ground tiles across the level
+        // Ground Texture
+        
         for (int x = 0; x < 800; x += 32)
         {
             for (int y = GROUND_Y; y < 500; y += 32)
