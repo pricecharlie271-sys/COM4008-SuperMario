@@ -1,12 +1,6 @@
-------------------------------------------------------------------------
-This is the project README file. Here, you should describe your project.
-Tell the reader (someone who does not know anything about this project)
-all they need to know. The comments should usually include at least:
-------------------------------------------------------------------------
+PROJECT TITLE: COM4008-SuperMario 
+PURPOSE OF PROJECT: Year 1 Programming Concepts Assignment
+VERSION or DATE: V1 - 14th December
+HOW TO START THIS PROJECT: Open the project in Greenfoot and press run.
+AUTHORS: Charlie Price
 
-PROJECT TITLE:
-PURPOSE OF PROJECT:
-VERSION or DATE:
-HOW TO START THIS PROJECT:
-AUTHORS:
-USER INSTRUCTIONS:
